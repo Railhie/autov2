@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f6f3f1;
+  background:
+    radial-gradient(circle at top left, rgba(76, 37, 37, 0.72), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(56, 134, 86, 0.55), transparent 55%),
+    linear-gradient(135deg, #2a1818 0%, #1d2621 55%, #161414 100%);
+  line-height: 1.5;
+}
+
+.studio-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+  display: grid;
+  gap: 18px;
+}
+
+.studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.studio-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 134, 86, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  margin-bottom: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.studio-subtitle,
+.section-note {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: rgba(246, 243, 241, 0.78);
+}
+
+.studio-card {
+  background: linear-gradient(145deg, rgba(145, 74, 74, 0.26), rgba(56, 134, 86, 0.16));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 14, 14, 0.55);
+  color: #f6f3f1;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(88, 189, 127, 0.7);
+  border-color: transparent;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  transition: transform 0.12s ease, opacity 0.12s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.btn-primary {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, #388656, #286441);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f6f3f1;
+}
+
+.btn-copy {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(145, 74, 74, 0.55);
+  color: #ffffff;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.story-card {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 16, 16, 0.48);
+  color: #f6f3f1;
+  display: grid;
+  gap: 4px;
+}
+
+.story-card strong {
+  font-size: 0.9rem;
+}
+
+.story-card span {
+  font-size: 0.8rem;
+  color: rgba(246, 243, 241, 0.75);
+}
+
+.story-card.active {
+  border-color: #6bd392;
+  background: rgba(56, 134, 86, 0.36);
+  box-shadow: 0 0 0 1px rgba(107, 211, 146, 0.45);
+}
+
+.prompts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prompt-wide {
+  grid-column: 1 / -1;
+}
+
+.name-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.name-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.name-chip.active {
+  background: rgba(56, 134, 86, 0.55);
+  border-color: #6bd392;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(24, 24, 24, 0.92);
+  border: 1px solid rgba(107, 211, 146, 0.55);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 780px) {
+  .controls-grid,
+  .prompts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- v3 additions ---- */
+.field textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+.field select:disabled { opacity: 0.75; cursor: not-allowed; }
+.auto-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+  background: rgba(80, 220, 170, 0.18);
+  border: 1px solid rgba(80, 220, 170, 0.5);
+}
+.howto {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.45;
+}
+.sub-label { margin: 12px 0 6px; font-size: 13px; font-weight: 600; opacity: 0.9; }
+.niche-note { margin: 0; font-size: 13px; opacity: 0.85; }
+
+.notes-card { margin-top: 18px; }
+.notes-card summary { cursor: pointer; font-weight: 600; }
+.notes-card ol { margin: 12px 0 0; padding-left: 20px; line-height: 1.55; font-size: 14px; }
+.notes-card li { margin-bottom: 8px; }
+.notes-card code { background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 6px; }

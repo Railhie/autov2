@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autocut — Studio Editing &amp; Auto-Prompt Hub (v3)</title>
+  <link rel="stylesheet" href="studio-editing.css" />
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div>
+        <span class="studio-badge">No API Key Required</span>
+        <h1>Studio Editing</h1>
+        <p class="studio-subtitle">
+          12 niches from niche-generate. Pick a niche, fill the few fields, then copy ready-made prompts into any AI site.
+        </p>
+      </div>
+      <div class="inline-actions">
+        <button type="button" id="send-autoprompt-btn" class="btn-primary">Send to AutoPrompt</button>
+        <button type="button" id="copy-all-btn" class="btn-secondary">Copy All Prompts</button>
+      </div>
+    </header>
+
+    <section class="studio-card controls-grid">
+      <div class="field">
+        <label for="studio-niche">Content Niche</label>
+        <select id="studio-niche"></select>
+      </div>
+      <div class="field">
+        <label for="studio-platform">Target Platform</label>
+        <select id="studio-platform"></select>
+      </div>
+      <div class="field" id="genre-field">
+        <label for="studio-genre">AI Drama Genre</label>
+        <select id="studio-genre"></select>
+      </div>
+      <div class="field">
+        <label for="studio-length">Length</label>
+        <select id="studio-length">
+          <option value="3">30 s (3 clips)</option>
+          <option value="6" selected>60 s (6 clips)</option>
+          <option value="12">2 min (12 clips)</option>
+          <option value="18">3 min (18 clips)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="studio-lang">Voice / Caption Language</label>
+        <select id="studio-lang">
+          <option>English</option>
+          <option>Tagalog</option>
+          <option>Taglish</option>
+          <option>Korean</option>
+          <option>Other (type it in the topic)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="studio-image-site">Text-to-Image AI Site <span id="image-auto-tag" class="auto-tag hidden">auto</span></label>
+        <select id="studio-image-site"></select>
+      </div>
+
+      <div class="field field-wide">
+        <label for="studio-topic">Custom Topic / Twist (optional)</label>
+        <input id="studio-topic" type="text" placeholder="Type your own idea, or pick one of the 5 random stories below (when available)..." />
+      </div>
+      <div class="field field-wide">
+        <label for="studio-channel-name">Channel Name (optional)</label>
+        <input id="studio-channel-name" type="text" placeholder="e.g., PlotTwistRoom" />
+        <div class="inline-actions" style="margin-top:8px">
+          <button type="button" id="suggest-names-btn" class="btn-secondary">Suggest Names</button>
+          <button type="button" id="ai-choose-name-btn" class="btn-secondary">Let AI Choose (copy prompt)</button>
+        </div>
+        <div id="name-chips" class="name-chips" aria-label="Suggested channel names"></div>
+      </div>
+    </section>
+
+    <section id="story-picker-section" class="studio-card">
+      <div class="section-head">
+        <div>
+          <h2>Pick 1 of 5 Random Stories</h2>
+          <p class="section-note" id="story-picker-note"></p>
+        </div>
+        <button type="button" id="reroll-stories-btn" class="btn-secondary">Shuffle 5 Stories</button>
+      </div>
+      <div id="story-grid" class="story-grid" role="radiogroup" aria-label="Random 5 stories"></div>
+    </section>
+
+    <section class="prompts-grid">
+      <article class="studio-card prompt-card prompt-wide">
+        <div class="section-head">
+          <div>
+            <h2>1. Script &amp; Clip Prompts</h2>
+            <p class="section-note" id="master-note">Paste into Gemini, ChatGPT, or Claude.</p>
+          </div>
+          <button type="button" class="btn-copy" data-target="out-master">Copy Prompt</button>
+        </div>
+        <textarea id="out-master" rows="12" readonly></textarea>
+      </article>
+
+      <article class="studio-card prompt-card prompt-wide">
+        <div class="section-head">
+          <div>
+            <h2>2. Text to Image</h2>
+            <p class="section-note" id="image-note"></p>
+          </div>
+        </div>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="studio-char-name">Character / Subject Name</label>
+            <input id="studio-char-name" type="text" placeholder="e.g., Elena Marsh" />
+          </div>
+          <div class="field">
+            <label for="studio-char-gender">Lead Gender</label>
+            <select id="studio-char-gender">
+              <option value="woman">Woman</option>
+              <option value="man">Man</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="studio-char-variant">Image Variant</label>
+            <select id="studio-char-variant"></select>
+          </div>
+          <div class="field field-wide">
+            <label for="studio-char-desc">Character Details (editable) <button type="button" id="char-random-btn" class="btn-secondary">Randomize</button></label>
+            <textarea id="studio-char-desc" rows="6"></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="studio-location">Location / Setting</label>
+            <input id="studio-location" type="text" />
+          </div>
+        </div>
+        <div class="section-head">
+          <p class="sub-label">Character / key image prompt</p>
+          <button type="button" class="btn-copy" data-target="out-image-char">Copy Prompt</button>
+        </div>
+        <textarea id="out-image-char" rows="12" readonly></textarea>
+        <div class="section-head">
+          <p class="sub-label">Location prompt</p>
+          <button type="button" class="btn-copy" data-target="out-image-loc">Copy Prompt</button>
+        </div>
+        <textarea id="out-image-loc" rows="6" readonly></textarea>
+        <p class="howto" id="image-howto"></p>
+      </article>
+
+      <article id="card-frame" class="studio-card prompt-card prompt-wide">
+        <div class="section-head">
+          <div>
+            <h2>3. Frame to Video <span class="auto-tag">AI Drama · auto</span></h2>
+            <p class="section-note">First-frame and last-frame images, then the clip that connects them.</p>
+          </div>
+        </div>
+        <div class="controls-grid">
+          <div class="field field-wide">
+            <label for="studio-frame-a">Frame A (0 s) — what is on screen at the start</label>
+            <input id="studio-frame-a" type="text" />
+          </div>
+          <div class="field field-wide">
+            <label for="studio-frame-b">Frame B (10 s) — what is on screen at the end</label>
+            <input id="studio-frame-b" type="text" />
+          </div>
+        </div>
+        <div class="section-head"><p class="sub-label">First-frame prompt</p><button type="button" class="btn-copy" data-target="out-frame-first">Copy Prompt</button></div>
+        <textarea id="out-frame-first" rows="7" readonly></textarea>
+        <div class="section-head"><p class="sub-label">Last-frame prompt</p><button type="button" class="btn-copy" data-target="out-frame-last">Copy Prompt</button></div>
+        <textarea id="out-frame-last" rows="7" readonly></textarea>
+        <div class="section-head"><p class="sub-label">Clip prompt (video, 10 s = 10 credits)</p><button type="button" class="btn-copy" data-target="out-frame-clip">Copy Prompt</button></div>
+        <textarea id="out-frame-clip" rows="12" readonly></textarea>
+        <p class="howto" id="frame-howto"></p>
+      </article>
+
+      <article id="card-items" class="studio-card prompt-card prompt-wide">
+        <div class="section-head">
+          <div>
+            <h2>4. Items / Furniture <span class="auto-tag">AI Drama · auto</span></h2>
+            <p class="section-note">Prop sheet and set-dressing prompts so objects never change between clips.</p>
+          </div>
+        </div>
+        <div class="section-head"><p class="sub-label">Step 1 — Ask AI to choose the items &amp; furniture for your story</p><button type="button" class="btn-copy" data-target="out-items-ai">Copy Prompt</button></div>
+        <textarea id="out-items-ai" rows="12" readonly></textarea>
+        <div class="field field-wide">
+          <label for="studio-items-reply">Step 2 — Paste the AI's reply here, then fill the fields</label>
+          <textarea id="studio-items-reply" rows="5" placeholder="Paste the full reply. The last two lines (KEY ITEMS: ... and FURNITURE: ...) are read automatically."></textarea>
+          <div class="inline-actions" style="margin-top:8px"><button type="button" id="items-fill-btn" class="btn-secondary">Fill Items &amp; Furniture</button></div>
+        </div>
+        <p class="sub-label">Step 3 — Or type them yourself, then copy the two image prompts below</p>
+        <div class="controls-grid">
+          <div class="field field-wide">
+            <label for="studio-items">Key Items (comma separated)</label>
+            <input id="studio-items" type="text" />
+          </div>
+          <div class="field field-wide">
+            <label for="studio-furniture">Furniture / Set Dressing (comma separated)</label>
+            <input id="studio-furniture" type="text" />
+          </div>
+        </div>
+        <div class="section-head"><p class="sub-label">Items / props sheet</p><button type="button" class="btn-copy" data-target="out-items">Copy Prompt</button></div>
+        <textarea id="out-items" rows="8" readonly></textarea>
+        <div class="section-head"><p class="sub-label">Furniture / interior prompt</p><button type="button" class="btn-copy" data-target="out-furniture">Copy Prompt</button></div>
+        <textarea id="out-furniture" rows="8" readonly></textarea>
+      </article>
+
+      <article class="studio-card prompt-card">
+        <div class="section-head">
+          <div>
+            <h2>5. Auto Suggest Channel Name</h2>
+            <p class="section-note">Use the Suggest Names / Let AI Choose buttons under the Channel Name field, or copy this prompt.</p>
+          </div>
+          <button type="button" class="btn-copy" data-target="out-channel">Copy Prompt</button>
+        </div>
+        <textarea id="out-channel" rows="7" readonly></textarea>
+      </article>
+
+      <article class="studio-card prompt-card">
+        <div class="section-head">
+          <div>
+            <h2>6. Auto Prompt — Thumbnail</h2>
+            <p class="section-note">Niche style lock, platform ratio, and room for a 2–4 word overlay.</p>
+          </div>
+          <button type="button" class="btn-copy" data-target="out-thumbnail">Copy Prompt</button>
+        </div>
+        <textarea id="out-thumbnail" rows="9" readonly></textarea>
+      </article>
+
+      <article class="studio-card prompt-card">
+        <div class="section-head">
+          <div>
+            <h2>7. Auto Prompt — Profile Picture</h2>
+            <p class="section-note">1:1 avatar for Facebook, YouTube, TikTok and Instagram.</p>
+          </div>
+          <button type="button" class="btn-copy" data-target="out-pfp">Copy Prompt</button>
+        </div>
+        <textarea id="out-pfp" rows="8" readonly></textarea>
+      </article>
+
+      <article class="studio-card prompt-card">
+        <div class="section-head">
+          <div>
+            <h2>8. Auto Prompt — Banner / Background</h2>
+            <p class="section-note">Safe-zone sized header photo tailored to your niche.</p>
+          </div>
+          <button type="button" class="btn-copy" data-target="out-banner">Copy Prompt</button>
+        </div>
+        <textarea id="out-banner" rows="8" readonly></textarea>
+      </article>
+    </section>
+
+    <details class="studio-card notes-card" id="autoprompt-card">
+      <summary>AutoPrompt: auto-fill these prompts into any AI site (Tampermonkey / Violentmonkey)</summary>
+      <ol>
+        <li>Install <strong>Tampermonkey</strong> or <strong>Violentmonkey</strong>. In the extension create a <em>New script</em>, paste the contents of <code>autocut-autoprompt.user.js</code>, and save.</li>
+        <li>If you open this page as a local file, allow the extension to access file URLs (Chrome: Extensions, Tampermonkey, Details, <em>Allow access to file URLs</em>). If you can't, use <strong>Copy queue JSON</strong> and the panel's <em>Import clipboard</em> instead.</li>
+        <li>Fill in the Studio fields, then click <strong>Send to AutoPrompt</strong> (top right). The status line below tells you whether the script received the queue.</li>
+        <li>Open your AI site (Google Flow, Higgsfield, Gemini, ChatGPT, Claude, etc.). A small <em>Autocut AutoPrompt</em> panel appears. Use <strong>Fill next</strong> to paste one prompt, or tick <strong>Auto-submit</strong> and use <strong>Run all</strong>.</li>
+        <li>If the panel can't find the box or button on a site, click <em>Pick prompt box</em> or <em>Pick generate button</em> once and click the element. It remembers it per site.</li>
+        <li>Other sites: add them in the script's settings (<em>User matches</em> in Tampermonkey, <em>Custom match</em> in Violentmonkey).</li>
+      </ol>
+      <p class="howto">Auto-submit is off by default. Image and video generation can spend credits, and some sites restrict automation in their terms, so keep delays realistic and use it on your own account only.</p>
+      <div class="inline-actions" style="margin-top:8px">
+        <button type="button" id="copy-queue-btn" class="btn-secondary">Copy queue JSON</button>
+      </div>
+      <p class="howto" id="autoprompt-status"></p>
+    </details>
+
+    <details class="studio-card notes-card">
+      <summary>Notes: how this package maps to your skill</summary>
+      <ol>
+        <li><strong>Items / Furniture:</strong> the skill had no items or furniture prompt, only interior and location prompts. Those two prompts were written new, in the same lock-line format as the Master Location Prompt. Read them before production.</li>
+        <li><strong>Story picker mapping:</strong> the Random 5 Stories picker is on Roblox Town Story, What-If, 2D Stickman and 3D Stickman. To change it, edit <code>STORY_PICKER_NICHES</code> in <code>studio-editing.js</code>.</li>
+        <li><strong>Style locks:</strong> Geography, History, POV, Ghibli-style, Anime, Science, 3D Stickman and What-If use the skill's text word for word. Roblox, 2D Stickman and Horror have no single style-lock string in the skill, so their style lines are condensed from the pipeline docs. Paste the full pipeline look before final production.</li>
+        <li><strong>Auto select:</strong> for AI Drama the text-to-image site is chosen and locked (Google Flow, Image mode), and Frame to Video plus Items / Furniture appear only for AI Drama. Other niches choose their own site and do not show those two cards.</li>
+        <li><strong>Image models:</strong> model names change fast, so prompts say "newest Nano Banana in your picker" instead of a version number. Check the site's model list before generating.</li>
+      </ol>
+    </details>
+
+    <div id="studio-toast" class="toast" aria-live="polite"></div>
+  </main>
+  <script src="studio-editing.js"></script>
+</body>
+</html>
